@@ -69,7 +69,7 @@ def save_invoice(invoice:InvoiceSchema)->None:
 def get_overdue_invoices(today:str)->List:
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.execute("""
-     SELECT vendor_name,invoice_number,total,due_date FROM invoices WHERE
+     SELECT vendor_name,invoice_number,total,due_date,currency FROM invoices WHERE
      due_date<? AND paid=0 
    """, (today,))
     overdue_invoices = cursor.fetchall()
