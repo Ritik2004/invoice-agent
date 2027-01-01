@@ -76,22 +76,37 @@ def get_overdue_invoices(today:str)->List:
     conn.close()
     return overdue_invoices
 
-def get_total_spend(category:str, start_date:str,end_date:str)->float:
+def get_total_spend(category:str, start_date:str,end_date:str)->list:
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.execute("""
-     SELECT SUM(total)
+     SELECT currency, SUM(total)
      FROM invoices
      WHERE category =? AND issue_Date>= ? AND issue_date<= ?
+     GROUP BY currency
    """,(category,start_date,end_date))
-    total_spend = cursor.fetchone()[0]
+    total_spend = cursor.fetchall()
     conn.close()
-    return total_spend if total_spend else 0.0
+    return total_spend
+
+def get_invoice(invoice_number:str)->tuple | None:
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.execute("""
+       SELECT vendor_name, vendor_email, invoice_number, total,currency,due_date
+       FROM invoices 
+       WHERE invoice_number =? 
+  """,(invoice_number,))
+    total_invocie = cursor.fetchone()
+    conn.close()
+    return total_invocie
+     
 
 if __name__ == "__main__":
     init_db()
     # print(get_overdue_invoices("2026-12-23"))
     print(get_total_spend("software", "2026-10-01", "2026-12-31"))
     print(get_total_spend("travel",   "2026-12-01", "2026-12-31"))
+    print(get_invoice("AH-2026-1104"))
+print(get_invoice("FAKE-1"))
     # for pdf in Path("data/samples").glob("*.pdf"):
     #     try:
     #         invoice = extract_invoice_details(str(pdf))
