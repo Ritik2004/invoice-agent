@@ -1,0 +1,17 @@
+To:billing@acmehosting.example
+ Subject:Payment Reminder: AH-2026-1104 
+Hello Acme Hosting Pvt Ltd,
+
+This is a reminder about invoice AH-2026-1104 for 14632.0 INR, due on 2026-12-05.
+
+Regards,
+Account Team
+-------
+To:billing@acmehosting.example
+ Subject:Payment Reminder: AH-2026-1104 
+Hello Acme Hosting Pvt Ltd,
+This is a reminder about invoice AH-2026-1104 for 14632.0 INR, due on 2026-12-05.
+
+Regards,
+Account Team
+-------

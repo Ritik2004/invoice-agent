@@ -2,10 +2,10 @@ from datetime import date
 from langchain_core.messages import SystemMessage, HumanMessage
 from langgraph.graph import StateGraph, MessagesState, START
 from langgraph.prebuilt import ToolNode, tools_condition
-from app.tools import llm, overdue_invoices, total_spend, search_invoice, draft_reminder
+from app.tools import llm, overdue_invoices, total_spend, search_invoice, draft_reminder,send_email
 from langgraph.checkpoint.memory import InMemorySaver
 
-tools = [overdue_invoices,total_spend, search_invoice, draft_reminder]
+tools = [overdue_invoices,total_spend, search_invoice, draft_reminder,send_email]
 llm_with_tools = llm.bind_tools(tools)
 
 

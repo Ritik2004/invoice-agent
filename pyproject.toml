@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "An AI agent that extracts, queries and follows up on invoices."
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi>=0.170.9",
     "langchain-chroma>=1.2.0",
     "langchain-core>=0.3",
     "langchain-groq>=0.3",
@@ -13,7 +14,9 @@ dependencies = [
     "pydantic>=2.7",
     "pydantic-settings>=2.3",
     "pypdf>=5.0",
+    "python-multipart>=0.0.37",
     "sentence-transformers>=6.3.0",
+    "uvicorn>=0.58.0",
 ]
 
 [dependency-groups]
